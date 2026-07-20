@@ -9,4 +9,4 @@ spring:
       max-request-size: 20MB
 server:
   servlet:
-    context-path: demo-s3
+    context-path: /demo-s3
