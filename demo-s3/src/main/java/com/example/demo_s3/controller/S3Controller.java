@@ -1,6 +1,8 @@
 package com.example.demo_s3.controller;
 
 import com.example.demo_s3.model.FileInfo;
+import com.example.demo_s3.model.UploadUrlResponse;
+import com.example.demo_s3.service.PresignedUrlService;
 import com.example.demo_s3.service.S3Service;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -19,9 +21,12 @@ import java.util.List;
 public class S3Controller {
 
     private final S3Service s3Service;
+    private final PresignedUrlService presignedUrlService;
 
-    public S3Controller(S3Service s3Service) {
+    public S3Controller(S3Service s3Service, PresignedUrlService presignedUrlService) {
+
         this.s3Service = s3Service;
+        this.presignedUrlService = presignedUrlService;
     }
 
     @PostMapping("/upload")
@@ -72,5 +77,14 @@ public class S3Controller {
         s3Service.deleteFile(key);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/upload-url")
+    public ResponseEntity<UploadUrlResponse> generateUploadUrl(
+            @RequestParam String fileName) {
+
+        return ResponseEntity.ok(
+                presignedUrlService.generateUploadUrl(fileName)
+        );
     }
 }
